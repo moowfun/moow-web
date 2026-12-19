@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Moow ($MOOW) Meme Studio — Algorand · qwoop.fun</title>
+  <meta name="description" content="Create, remix, animate, and export Moow ($MOOW) memes &amp; WebM videos on Algorand &amp; qwoop.fun. 990+ artworks &amp; WebM clips, 124 stickers, drawing tools, filters, GIF &amp; WebM export.">
+  <meta name="keywords" content="Moow meme maker, $MOOW studio, WebM meme editor, crypto meme generator, GIF meme creator, Algorand, qwoop.fun">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://moow.fun/meme-maker.html">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:site_name" content="Moow ($MOOW)">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://moow.fun/meme-maker.html">
+  <meta property="og:title" content="Moow ($MOOW) Meme Studio — Algorand · qwoop.fun">
+  <meta property="og:description" content="Create, remix, animate, and export Moow ($MOOW) memes with 990+ artworks &amp; WebM video clips, 124 stickers, drawing tools, filters, GIF &amp; WebM export.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://moow.fun/assets/moow-og-banner-1200x630.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Moow ($MOOW) Meme Studio Editor">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@moowfun">
+  <meta name="twitter:url" content="https://moow.fun/meme-maker.html">
+  <meta name="twitter:title" content="Moow ($MOOW) Meme Studio — Algorand · qwoop.fun">
+  <meta name="twitter:description" content="Create, remix, animate, and export Moow ($MOOW) memes &amp; 512px WebM clips (230–250KB) with 1,051+ templates, 124 stickers, 42 animations, GIF &amp; 2K export.">
+  <meta name="twitter:image" content="https://moow.fun/assets/moow-og-banner-1200x630.png">
+  <meta name="twitter:image:alt" content="Moow ($MOOW) Meme Studio Editor">
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/moowlogo.svg">
+  <link rel="apple-touch-icon" href="assets/moowlogo.svg">
+  <link rel="manifest" href="site.webmanifest">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Moow ($MOOW) Meme Studio",
+        "url": "https://moow.fun/meme-maker.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "isAccessibleForFree": true,
+        "description": "Free browser-based meme editor and GIF/WebM video animator for Moow ($MOOW) on Algorand & qwoop.fun with 703+ artworks, 287 WebM videos, 124 stickers, 42 animations, drawing tools, filters, and 512px WebM (230-250KB) / 2K export.",
+        "screenshot": "https://moow.fun/assets/moow-og-banner-1200x630.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Moow ($MOOW)",
+          "url": "https://moow.fun/",
+          "sameAs": [
+            "https://x.com/moowfun",
+            "https://t.me/moowfun",
+            "https://moow.fun"
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://moow.fun/" },
+          { "@type": "ListItem", "position": 2, "name": "Meme Studio", "item": "https://moow.fun/meme-maker.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="color-scheme" content="light">
+  <script>
+    try {
+      localStorage.removeItem("color-scheme");
+      var s = localStorage.getItem("moow-theme");
+      var t = s === "dark" ? "dark" : "light";
+      document.querySelector('meta[name="color-scheme"]').content = t;
+      document.documentElement.classList.add(t, "js");
+    } catch (e) {
+      document.documentElement.classList.add("light", "js");
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=JetBrains+Mono:wght@400;500;600;700;800&family=Lilita+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=27">
+  <link rel="stylesheet" href="css/meme-maker.css?v=7">
+</head>
+<body class="studio-page welcome-active">
+
+  <!-- Hidden SVG Filter Pipeline for Live Preview & Export -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;">
+    <defs>
+      <filter id="moowTemperature" color-interpolation-filters="sRGB">
+        <feColorMatrix id="moowTemperatureMatrix" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+      </filter>
+      <filter id="moowFade" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR id="moowFadeR" type="linear" slope="1" intercept="0"/>
+          <feFuncG id="moowFadeG" type="linear" slope="1" intercept="0"/>
+          <feFuncB id="moowFadeB" type="linear" slope="1" intercept="0"/>
+        </feComponentTransfer>
+      </filter>
+      <filter id="moowSharpen" color-interpolation-filters="sRGB">
+        <feConvolveMatrix id="moowSharpenMatrix" order="3" kernelMatrix="0 0 0  0 1 0  0 0 0" preserveAlpha="true"/>
+      </filter>
+      <filter id="moowChromatic" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="rc"/>
+        <feOffset in="rc" dx="0" dy="0" id="moowChromaticR" result="r"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="bc"/>
+        <feOffset in="bc" dx="0" dy="0" id="moowChromaticB" result="b"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+        <feBlend in="r" in2="g" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="b" mode="screen"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <canvas id="bgAtmosphere" class="bg-atmosphere" aria-hidden="true"></canvas>
+  <!-- SITE NAVBAR (moow-web Unified Pill Model) -->
+  <header class="top-shell" id="topShell">
+    <div class="wrap top">
+      <a href="index.html" class="brand" aria-label="Moow Home">
+        <div class="brand-mark step4">
+          <img src="assets/moowlogo.svg" alt="Moow" width="28" height="28">
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span class="brand-name">MOOW</span>
+            <span class="brand-tag">moow.fun</span>
+          </div>
+          <span class="brand-sub">Algorand · qwoop.fun</span>
+        </div>
+      </a>
+
+      <div class="nav-controls">
+        <a href="index.html#tokenomics" class="px-btn-sm" id="navSpecsBtn" title="Protocol Specs &amp; Tokenomics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span class="pill-text-hide-sm">Specs</span>
+        </a>
+        <a href="index.html#bots" class="px-btn-sm" id="navBotsBtn" title="Algorand Telegram Bots">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/></svg>
+          <span class="pill-text-hide-sm">Bots</span>
+        </a>
+        <a href="memes.html" class="px-btn-sm" id="navMemesBtn" data-vault-nav title="Browse 990+ Moow Memes &amp; Videos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span class="pill-text-hide-sm">Memes</span>
+        </a>
+        <a href="meme-maker.html" class="px-btn-sm is-active" aria-current="page" id="navStudioBtn" title="Open Pro Meme Studio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span class="pill-text-hide-sm">Studio</span>
+        </a>
+        <a href="https://qwoop.fun" target="_blank" rel="noopener noreferrer" class="px-btn-sm" id="navBuyBtn" title="Buy $MOOW on qwoop.fun" onclick="if(window.sounds) sounds.playCoin()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <span class="pill-text-hide-sm">Buy ↗</span>
+        </a>
+        <button id="tt" class="px-btn-sm tt-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="sfxBtn" class="px-btn-sm sfx-btn" type="button" aria-label="Mute sound effects" title="Sound effects: ON" aria-pressed="true">
+          <svg class="sfx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+            <path class="sfx-waves" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path class="sfx-waves" d="M18.5 5.5a9 9 0 0 1 0 13"/>
+            <line class="sfx-mute-x" x1="16" y1="9" x2="21" y2="15"/>
+            <line class="sfx-mute-x" x1="21" y1="9" x2="16" y2="15"/>
+          </svg>
+        </button>
+        <button id="mobMenuBtn" class="px-btn-sm mob-menu-btn" type="button" aria-label="Open menu" aria-controls="mobDrawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div id="mobDrawer" class="mob-drawer-app" role="dialog" aria-modal="true" aria-label="Mobile Navigation" hidden>
+    <div class="mob-drawer-app__head">
+      <strong class="px">MOOW // STUDIO</strong>
+      <button id="mobCloseBtn" class="px-btn-sm" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="mob-drawer-app__links">
+      <a href="index.html" class="px-btn-sm">🏠 Home</a>
+      <a href="index.html#tokenomics" class="px-btn-sm">💎 Tokenomics (0% Tax)</a>
+      <a href="index.html#how-to-buy" class="px-btn-sm">⚡ How to Buy</a>
+      <a href="index.html#bots" class="px-btn-sm">🤖 Algorand Bots</a>
+      <a href="memes.html" class="px-btn-sm" data-vault-nav>🖼️ Memes Vault (990+)</a>
+      <a href="meme-maker.html" class="px-btn-sm is-active" aria-current="page">🎨 Pro Meme Studio</a>
+      <div class="mob-drawer-studio-actions">
+        <button id="mobExportBtn" class="b step4" type="button" style="width:100%;justify-content:center;">Export Meme ↗</button>
+        <button id="mobBackHubBtn" class="b ghost" type="button" style="width:100%;justify-content:center;">← Back to Studio Hub</button>
+      </div>
+      <a href="https://qwoop.fun" target="_blank" rel="noopener noreferrer" class="px-btn-sm">🚀 Buy on qwoop.fun ↗</a>
+    </nav>
+  </div>
+
+  <!-- STUDIO MAIN SHELL -->
+  <main class="studio-shell">
+
+    <!-- ==================================================================
+         1. WELCOME / START HUB
+         ================================================================== -->
+    <section class="welcome-hub" id="welcomeHub" aria-label="Meme Studio Hub">
+      <div class="welcome-hero">
+        <div>
+          <div class="welcome-kicker">
+            <span class="pulse-sq" aria-hidden="true"></span>
+            <span>MOOW MEME STUDIO · 61 TEMPLATES · 703 ARTWORKS · 287 WEBM VIDEOS</span>
+          </div>
+          <h1 class="welcome-title">Remix <mark class="hl hl-coral">Moow.</mark><br>Ship to <mark class="hl hl-sky">Algorand.</mark></h1>
+          <p class="welcome-sub">Drop any image, GIF, or WebM video, pick from 1,051 $MOOW meme templates, artworks &amp; motion clips, layer mono typography, and export crisp 2K PNG, GIF, or WebM.</p>
+        </div>
+        <div class="welcome-hero-actions">
+          <button type="button" class="b step4" id="hubBrowseTemplatesBtn">Browse 1,051 Templates ↗</button>
+          <button type="button" class="b sec sky-cta step4" id="hubRandomMemeBtn">🎲 Random Meme</button>
+          <button type="button" class="b sec sun-cta step4" id="hubAiWizardBtn">🪄 AI Caption Wizard</button>
+        </div>
+      </div>
+
+      <!-- Launch Cards: Upload/Blank + Instant Viral Starters -->
+      <div class="welcome-launch-grid">
+        <div class="studio-card-box step4">
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Upload image, GIF, or WebM video to start">
+            <div class="drop-badge">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="drop-title">Drop Image, GIF, or WebM</div>
+            <div class="drop-sub">Click to browse · Paste with Ctrl/Cmd+V</div>
+            <div class="format-pills">
+              <span class="format-pill"><i class="hero-stat-dot bg-sky" aria-hidden="true"></i>PNG</span>
+              <span class="format-pill"><i class="hero-stat-dot bg-leaf" aria-hidden="true"></i>JPG</span>
+              <span class="format-pill"><i class="hero-stat-dot bg-sun" aria-hidden="true"></i>WEBP</span>
+              <span class="format-pill"><i class="hero-stat-dot bg-coral" aria-hidden="true"></i>GIF</span>
+              <span class="format-pill"><i class="hero-stat-dot bg-iris" aria-hidden="true"></i>WEBM</span>
+            </div>
+          </div>
+
+          <div class="sec-subhead">OR START WITH A BLANK CANVAS</div>
+          <div class="blank-presets-row">
+            <button type="button" class="preset-btn" data-blank="1080x1080">
+              <span class="preset-frame sq"></span>
+              <span class="preset-ratio">1:1 SQUARE</span>
+              <span class="preset-dim">1080×1080 · X / PFP</span>
+            </button>
+            <button type="button" class="preset-btn" data-blank="1080x1920">
+              <span class="preset-frame story"></span>
+              <span class="preset-ratio">9:16 STORY</span>
+              <span class="preset-dim">1080×1920 · Reels</span>
+            </button>
+            <button type="button" class="preset-btn" data-blank="1920x1080">
+              <span class="preset-frame banner"></span>
+              <span class="preset-ratio">16:9 BANNER</span>
+              <span class="preset-dim">1920×1080 · Wide</span>
+            </button>
+          </div>
+          <div class="tone-row" id="hubToneRow">
+            <span class="tone-lbl">BASE TONE:</span>
+            <button type="button" class="tone-chip active" data-tone="#000000" style="background:#000000" aria-label="Pure Black"></button>
+            <button type="button" class="tone-chip" data-tone="#0f172a" style="background:#0f172a" aria-label="Midnight"></button>
+            <button type="button" class="tone-chip" data-tone="#1e293b" style="background:#1e293b" aria-label="Glacier Slate"></button>
+            <button type="button" class="tone-chip" data-tone="#064e3b" style="background:#064e3b" aria-label="Aurora Pine"></button>
+            <button type="button" class="tone-chip" data-tone="#e2e8f0" style="background:#e2e8f0" aria-label="Ice Mist"></button>
+            <button type="button" class="tone-chip" data-tone="#ffffff" style="background:#ffffff" aria-label="Pure White"></button>
+          </div>
+        </div>
+
+        <div class="welcome-card-dock">
+          <div id="studioEdgeStage" class="moow-edge-stage moow-edge-studio" data-moow-edge="true" data-start-ratio="0.68">
+            <canvas class="moow-edge-canvas" width="540" height="136" aria-hidden="true"></canvas>
+            <button type="button" class="moow-edge-hitbox" tabindex="-1" title="Go on, poke Moow!" aria-label="Poke Studio Moow mascot"></button>
+          </div>
+          <div class="studio-card-box step4">
+          <div class="welcome-sec-head">
+            <span class="welcome-sec-title">⚡ 1-TAP VIRAL MOOW STARTERS</span>
+            <button type="button" class="px-btn-sm" id="hubDeckBtn">📜 100+ DECK</button>
+          </div>
+          <div class="starters-grid" id="hubStartersGrid">
+            <button type="button" class="starter-pill" data-top="ALGORAND'S CAT $MOOW" data-bot="FAIR LAUNCH ON QWOOP.FUN 🐱">
+              <span class="starter-top">01 // MOOW LORE</span>
+              <span class="starter-main">$MOOW on qwoop.fun</span>
+            </button>
+            <button type="button" class="starter-pill" data-top="QWOOP WINDOW OPEN" data-bot="EQUAL PRICE · NO SNIPERS ON ALGORAND 🐱">
+              <span class="starter-top">02 // QWOOP WINDOW</span>
+              <span class="starter-main">28s Equal-Price Launch</span>
+            </button>
+            <button type="button" class="starter-pill" data-top="0% TAX · 100% FAIR LAUNCH" data-bot="MOOW NATIVE ON ALGORAND ⚡">
+              <span class="starter-top">03 // TOKENOMICS</span>
+              <span class="starter-main">0% Tax · Fair Launch</span>
+            </button>
+            <button type="button" class="starter-pill" data-top="0% TAX · 2.8S FINALITY" data-bot="ALGORAND L1 → $MOOW 🐱💎">
+              <span class="starter-top">04 // ALGORAND</span>
+              <span class="starter-main">Moows → $MOOW</span>
+            </button>
+            <button type="button" class="starter-pill" data-top="PAPER HANDS FOLD AT 2.8S" data-bot="DIAMOND PAWS HOLD NINE LIVES 🐾">
+              <span class="starter-top">05 // CONVICTION</span>
+              <span class="starter-main">Diamond Paws · Nine Lives</span>
+            </button>
+            <button type="button" class="starter-pill" data-top="MARKET DOWN 15% ON CT" data-bot="ME PURRING ON ALGORAND ☕">
+              <span class="starter-top">06 // UNBOTHERED</span>
+              <span class="starter-main">Purring on Algorand</span>
+            </button>
+            <button type="button" class="starter-pill" data-top="2.8 SECOND FINALITY" data-bot="ZERO FORKS · 0.001 ALGO FEE ⚡">
+              <span class="starter-top">07 // PPoS SPEED</span>
+              <span class="starter-main">2.8s Algorand Finality</span>
+            </button>
+            <button type="button" class="starter-pill" data-top="PROBABLY NOTHING..." data-bot="GRADUATING TO TINYMAN V2 LP ∞ 🐱">
+              <span class="starter-top">08 // TINYMAN V2</span>
+              <span class="starter-main">Locked Tinyman v2 LP</span>
+            </button>
+          </div>
+          <div style="margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line);">
+            <button type="button" class="b b-sm step4" id="hubFormatsBtn" style="flex:1;">📰 Viral Layouts (X / News)</button>
+            <button type="button" class="b sec b-sm step4" id="hubLoadDraftBtn">📂 Restore Last Draft</button>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blank Meme Templates -->
+      <div>
+        <div class="welcome-sec-head" style="margin-bottom:10px;">
+          <div class="welcome-sec-title">
+            <span>📝 BLANK MEME TEMPLATES</span>
+            <span class="welcome-count-tag">[ 61 READY TO CAPTION ]</span>
+          </div>
+          <button type="button" class="px-btn-sm" id="hubAllTemplatesBtn">VIEW ALL 61 ↗</button>
+        </div>
+        <div class="welcome-thumb-grid">
+          <button type="button" class="welcome-thumb-card" data-quick-src="templates/moow-template-1.jpg">
+            <img src="templates/moow-template-1.jpg" alt="Classroom Whiteboard Pointer #1" loading="lazy">
+            <span class="welcome-thumb-cap">Whiteboard #1</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="templates/moow-template-13.jpg">
+            <img src="templates/moow-template-13.jpg" alt="Drake Reject &amp; Approve Split #13" loading="lazy">
+            <span class="welcome-thumb-cap">Drake Split #13</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="templates/moow-template-49.jpg">
+            <img src="templates/moow-template-49.jpg" alt="Two Red Buttons Sweat Choice #49" loading="lazy">
+            <span class="welcome-thumb-cap">Two Buttons #49</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="templates/moow-template-21.jpg">
+            <img src="templates/moow-template-21.jpg" alt="Gru's Plan 4-Panel Flipchart #21" loading="lazy">
+            <span class="welcome-thumb-cap">Gru's Plan #21</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="templates/moow-template-18.jpg">
+            <img src="templates/moow-template-18.jpg" alt="Empty Wallet Tears #18" loading="lazy">
+            <span class="welcome-thumb-cap">Empty Wallet #18</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="templates/moow-template-55.jpg">
+            <img src="templates/moow-template-55.jpg" alt="3-Row Laser Eyes Ascend #55" loading="lazy">
+            <span class="welcome-thumb-cap">Laser Ascend #55</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Moow Artworks -->
+      <div>
+        <div class="welcome-sec-head" style="margin-bottom:10px;">
+          <div class="welcome-sec-title">
+            <span>🐱 FEATURED MOOW ARTWORKS</span>
+            <span class="welcome-count-tag">[ 703 VERIFIED ]</span>
+          </div>
+          <button type="button" class="px-btn-sm" id="hubAllArtsBtn">VIEW ALL 703 ↗</button>
+        </div>
+        <div class="welcome-thumb-grid">
+          <button type="button" class="welcome-thumb-card" data-quick-src="memes/moow-art-1.jpg">
+            <img src="memes/moow-art-1.jpg" alt="Canyon Coin Medallions" loading="lazy">
+            <span class="welcome-thumb-cap">Canyon Genesis</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="memes/moow-art-2.jpg">
+            <img src="memes/moow-art-2.jpg" alt="Cyberpunk Coin Hoverboard" loading="lazy">
+            <span class="welcome-thumb-cap">Cyber Hoverboard</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="memes/moow-art-5.jpg">
+            <img src="memes/moow-art-5.jpg" alt="Dinner Table TPS Argument" loading="lazy">
+            <span class="welcome-thumb-cap">Dinner Table</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="memes/moow-art-8.jpg">
+            <img src="memes/moow-art-8.jpg" alt="Algorand? ...Okay." loading="lazy">
+            <span class="welcome-thumb-cap">Algorand? Okay.</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="memes/moow-art-15.jpg">
+            <img src="memes/moow-art-15.jpg" alt="Gigachad Moow" loading="lazy">
+            <span class="welcome-thumb-cap">Gigachad Cat</span>
+          </button>
+          <button type="button" class="welcome-thumb-card" data-quick-src="memes/moow-art-506.jpg">
+            <img src="memes/moow-art-506.jpg" alt="Gallery Tuxedo Boss" loading="lazy">
+            <span class="welcome-thumb-cap">Gallery Tuxedo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Moow WebM Video Reels (Edit Directly in Studio) -->
+      <div>
+        <div class="welcome-sec-head" style="margin-bottom:10px;">
+          <div class="welcome-sec-title">
+            <span>🎬 MOOW WEBM VIDEO REELS</span>
+            <span class="welcome-count-tag" id="hubVideoCountTag">[ 287 WEBM CLIPS ]</span>
+          </div>
+          <button type="button" class="px-btn-sm" id="hubAllVideosBtn">EDIT ALL 287 WEBM ↗</button>
+        </div>
+        <div class="welcome-video-grid" id="hubVideoGrid">
+          <!-- Populated cleanly from memes/videos.js -->
+        </div>
+      </div>
+    </section>
+
+    <input type="file" id="bgFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif,video/webm,video/mp4,.webm,.mp4" hidden>
+    <input type="file" id="overlayFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" hidden>
+
+    <!-- ==================================================================
+         2. STUDIO WORKSPACE (3-ZONE PRO EDITOR)
+         ================================================================== -->
+    <section class="studio-workspace" id="studioWorkspace" aria-label="Meme Editor Workspace">
+
+      <!-- Unified Canvas Command Bar -->
+      <div class="studio-cmdbar">
+        <div class="cmd-group">
+          <button type="button" class="cmd-btn" id="cmdBackHubBtn" title="Back to Start Hub">← Hub</button>
+          <span class="cmd-badge" id="cmdDimsBadge">1080×1080</span>
+          <span class="cmd-badge" id="cmdGifBadge" style="display:none;background:var(--inv-bg);color:var(--inv-ink);">🎞️ GIF</span>
+          <div class="ratio-pills" id="cmdRatioPills" role="group" aria-label="Canvas Aspect Ratio">
+            <button type="button" class="ratio-pill active" data-ratio="original">Auto</button>
+            <button type="button" class="ratio-pill" data-ratio="1:1">1:1</button>
+            <button type="button" class="ratio-pill" data-ratio="9:16">9:16</button>
+            <button type="button" class="ratio-pill" data-ratio="16:9">16:9</button>
+            <button type="button" class="ratio-pill" data-ratio="4:5">4:5</button>
+          </div>
+        </div>
+
+        <div class="cmd-group">
+          <button type="button" class="cmd-btn icon-only" id="cmdUndoBtn" title="Undo (Ctrl/Cmd+Z)" disabled>↺</button>
+          <button type="button" class="cmd-btn icon-only" id="cmdRedoBtn" title="Redo (Ctrl/Cmd+Y)" disabled>↻</button>
+          <div class="cmd-sep"></div>
+          <button type="button" class="cmd-btn" id="cmdTopBottomBtn" title="Add Classic Top &amp; Bottom Meme Text">Aa Classic</button>
+          <button type="button" class="cmd-btn" id="cmdMagicBtn" title="1-Click Random Template + Viral Caption">🎲 Magic</button>
+          <button type="button" class="cmd-btn" id="cmdAiBtn" title="AI Caption Wizard (W)">🪄 AI</button>
+          <button type="button" class="cmd-btn" id="cmdFormatsBtn" title="Viral Meme Formats">📰 Formats</button>
+          <button type="button" class="cmd-btn" id="cmdFiltersBtn" title="Photo Filters &amp; Adjustments">✨ Filters</button>
+          <button type="button" class="cmd-btn" id="cmdDeepFryBtn" title="1-Click Deep Fry Toggle">🔥 Fry</button>
+          <button type="button" class="cmd-btn" id="cmdAnimateBtn" title="GIF &amp; Layer Loop Animations">🎞️ Animate</button>
+          <button type="button" class="cmd-btn" id="cmdCompareBtn" title="Hold to Compare Original vs Edited">👁 Compare</button>
+          <div class="cmd-sep"></div>
+          <button type="button" class="cmd-btn" id="cmdCopyBtn" title="Copy Meme to Clipboard (Ctrl/Cmd+C)">📋 Copy</button>
+          <button type="button" class="cmd-btn primary" id="cmdExportBtn" title="Export PNG / JPG / WebP / GIF / WebM">🚀 Export</button>
+          <button type="button" class="cmd-btn mobile-only-btn" id="cmdToggleInspBtn" title="Toggle Inspector Panel">⚙️ Edit</button>
+        </div>
+      </div>
+
+      <!-- 3-Column Editor Body -->
+      <div class="studio-body">
+
+        <!-- Left Activity Rail -->
+        <aside class="studio-rail" id="studioRail" aria-label="Studio Sections">
+          <button type="button" class="rail-btn" data-rail="templates" title="Templates &amp; Artworks">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+            <span class="rail-lbl">TPL</span>
+          </button>
+          <button type="button" class="rail-btn" data-rail="text" title="Text &amp; Captions">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg></span>
+            <span class="rail-lbl">TEXT</span>
+          </button>
+          <button type="button" class="rail-btn" data-rail="stickers" title="Stickers, Stamps &amp; Emojis">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"/><path d="M15 3v6h6"/><circle cx="9.5" cy="11.5" r="1"/><circle cx="14.5" cy="11.5" r="1"/><path d="M9 15.5s1.2 1.5 3 1.5 3-1.5 3-1.5"/></svg></span>
+            <span class="rail-lbl">STKR</span>
+          </button>
+          <button type="button" class="rail-btn" data-rail="fx" title="Filters, Overlays, Frames &amp; Watermark">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.5l-2.2-5.9L4 10.7l5.8-1.9L12 3z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg></span>
+            <span class="rail-lbl">FX</span>
+          </button>
+          <button type="button" class="rail-btn" data-rail="animate" title="Animated GIF &amp; Layer Loops">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg></span>
+            <span class="rail-lbl">ANIM</span>
+          </button>
+          <button type="button" class="rail-btn" data-rail="draw" title="Brush, Pens, Shapes &amp; Laser Eyes">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>
+            <span class="rail-lbl">DRAW</span>
+          </button>
+          <button type="button" class="rail-btn" data-rail="formats" title="Viral Formats &amp; Signal Cards">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10"/><path d="M7 12h6"/><path d="M7 16h8"/></svg></span>
+            <span class="rail-lbl">FORMAT</span>
+          </button>
+          <button type="button" class="rail-btn" data-rail="layout" title="Aspect Ratio, Backdrop &amp; Alignment">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg></span>
+            <span class="rail-lbl">LAYOUT</span>
+          </button>
+          <button type="button" class="rail-btn" data-rail="layers" title="Layers &amp; Drafts">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg></span>
+            <span class="rail-lbl">LAYERS</span>
+            <span class="rail-badge" id="railLayersBadge">0</span>
+          </button>
+          <div style="flex:1"></div>
+          <button type="button" class="rail-btn" id="railHelpBtn" title="Keyboard Shortcuts (?)">
+            <span class="rail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></span>
+            <span class="rail-lbl">KEYS</span>
+          </button>
+        </aside>
+
+        <!-- Left Collapsible Drawer -->
+        <aside class="studio-drawer collapsed" id="studioDrawer" aria-label="Studio Drawer">
+          <div class="drawer-head">
+            <div class="drawer-title">
+              <span id="drawerHeadIcon">🖼️</span>
+              <span id="drawerHeadTitle">TEMPLATES</span>
+            </div>
+            <button type="button" class="px-btn-sm" id="drawerCloseBtn" aria-label="Close drawer">[X]</button>
+          </div>
+          <div class="drawer-body">
+
+            <!-- Panel: Templates -->
+            <div class="drawer-panel active" id="panelTemplates">
+              <input type="search" class="studio-input" id="drawerTplSearch" placeholder="Search 1,051 templates, artworks &amp; WebM...">
+              <div class="chip-scroll" id="drawerTplCats">
+                <button type="button" class="chip-btn active" data-cat="all">All</button>
+                <button type="button" class="chip-btn" data-cat="template">📝 Templates (61)</button>
+                <button type="button" class="chip-btn" data-cat="video">🎬 Video</button>
+                <button type="button" class="chip-btn" data-cat="degen">Degen</button>
+                <button type="button" class="chip-btn" data-cat="crypto">Crypto</button>
+                <button type="button" class="chip-btn" data-cat="qwoop-fun">qwoop.fun</button>
+                <button type="button" class="chip-btn" data-cat="algorand">Algorand</button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="cmd-btn" id="drawerUploadBgBtn" style="flex:1;">📁 Photo/GIF/WebM</button>
+                <button type="button" class="cmd-btn" id="drawerAllTplModalBtn">Full Vault ↗</button>
+              </div>
+              <div class="sec-subhead">COLLAGE LAYOUT</div>
+              <div style="display:flex;gap:4px;flex-wrap:wrap;" id="drawerCollageRow">
+                <button type="button" class="chip-btn active" data-collage="1">1-Up</button>
+                <button type="button" class="chip-btn" data-collage="2h">2-Split</button>
+                <button type="button" class="chip-btn" data-collage="2v">2-Stack</button>
+                <button type="button" class="chip-btn" data-collage="4g">4-Grid</button>
+                <button type="button" class="chip-btn" id="drawerFillCollageBtn" style="margin-left:auto;">🎲 Fill</button>
+              </div>
+              <div class="drawer-grid-2" id="drawerTplGrid"></div>
+            </div>
+
+            <!-- Panel: Text & Captions -->
+            <div class="drawer-panel" id="panelText">
+              <button type="button" class="cmd-btn primary" id="drawerAddHeadlineBtn" style="height:38px;">+ Add Impact Headline</button>
+              <button type="button" class="cmd-btn" id="drawerAddSubBtn">+ Add Sub-Punchline</button>
+              <button type="button" class="cmd-btn" id="drawerAddSpeechBtn">💬 Add Speech Bubble</button>
+              <button type="button" class="cmd-btn" id="drawerOpenFormatsBtn">📰 Viral Meme Formats (X / News)</button>
+
+              <div class="sec-subhead">TOP CAPTION HEADER BAR</div>
+              <div style="display:flex;gap:4px;" id="drawerHeaderBarRow">
+                <button type="button" class="chip-btn active" data-hbar="none" style="flex:1;">Off</button>
+                <button type="button" class="chip-btn" data-hbar="white" style="flex:1;">White Bar</button>
+                <button type="button" class="chip-btn" data-hbar="black" style="flex:1;">Black Bar</button>
+              </div>
+              <input type="text" class="studio-input" id="drawerHeaderBarInput" placeholder="Header text (e.g. POV: ALGORAND'S CAT $MOOW)..." value="POV: ALGORAND'S CAT $MOOW">
+
+              <div class="sec-subhead">AI &amp; PUNCHLINE GENERATORS</div>
+              <button type="button" class="cmd-btn" id="drawerAiWizardBtn">🪄 AI Caption Wizard</button>
+              <button type="button" class="cmd-btn" id="drawerDeckBtn">📜 Browse 100+ Caption Deck</button>
+              <button type="button" class="cmd-btn" id="drawerRollCapBtn">🎲 Roll Random Moow Punchline</button>
+
+              <div class="sec-subhead">1-TAP MOOW CAPTIONS</div>
+              <div id="drawerQuickCaps" style="display:flex;flex-direction:column;gap:6px;">
+                <button type="button" class="starter-pill quick-cap-item" data-top="ALGORAND'S CAT $MOOW" data-bot="FAIR LAUNCH ON QWOOP.FUN 🐱">
+                  <span class="starter-main">$MOOW on qwoop.fun</span>
+                </button>
+                <button type="button" class="starter-pill quick-cap-item" data-top="0% TAX · 100% FAIR LAUNCH" data-bot="MOOW NATIVE ON ALGORAND ⚡">
+                  <span class="starter-main">0% Tax · Algorand Native</span>
+                </button>
+                <button type="button" class="starter-pill quick-cap-item" data-top="QWOOP WINDOW OPEN" data-bot="EQUAL ENTRY ON ALGORAND 💎">
+                  <span class="starter-main">Qwoop Window Equal Entry</span>
+                </button>
+                <button type="button" class="starter-pill quick-cap-item" data-top="NINE LIVES ON ALGORAND" data-bot="DIAMOND PAWS TO TINYMAN V2 🐾">
+                  <span class="starter-main">Diamond Paws · Nine Lives</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel: Stickers & Stamps -->
+            <div class="drawer-panel" id="panelStickers">
+              <input type="search" class="studio-input" id="drawerStickerSearch" placeholder="Search stickers...">
+              <div class="chip-scroll" id="drawerStickerCats">
+                <button type="button" class="chip-btn active" data-cat="all">All (124)</button>
+                <button type="button" class="chip-btn" data-cat="moow">Moow (121)</button>
+                <button type="button" class="chip-btn" data-cat="chains">ALGO &amp; Qwoop (3)</button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="cmd-btn" id="drawerUploadStickerBtn" style="flex:1;">🖼️ Add Photo/Overlay</button>
+                <button type="button" class="cmd-btn" id="drawerEmojiPickerBtn">😀 Emojis</button>
+              </div>
+              <div class="sec-subhead">1-TAP CRYPTO STAMPS</div>
+              <div class="chip-scroll" style="flex-wrap:wrap;overflow:visible;" id="drawerCryptoStamps">
+                <button type="button" class="chip-btn" data-stamp="moow">🐱 [$MOOW]</button>
+                <button type="button" class="chip-btn" data-stamp="nillyfun">⚡ [qwoop.fun]</button>
+                <button type="button" class="chip-btn" data-stamp="layerzero">🅰️ [Algorand]</button>
+                <button type="button" class="chip-btn" data-stamp="diamond">💎 [DIAMOND PAWS]</button>
+                <button type="button" class="chip-btn" data-stamp="wagmi">🔥 [WAGMI]</button>
+                <button type="button" class="chip-btn" data-stamp="100x">🚀 [100X GEM]</button>
+                <button type="button" class="chip-btn" data-stamp="godcandle">📈 [GOD CANDLE]</button>
+                <button type="button" class="chip-btn" data-stamp="thug">🕶️ Thug Shades</button>
+                <button type="button" class="chip-btn" data-stamp="crown">👑 Crown</button>
+              </div>
+              <div class="sec-subhead">CUSTOM PILL BADGE</div>
+              <div style="display:flex;gap:4px;">
+                <input type="text" class="studio-input" id="customBadgeInput" placeholder="$MOOW TO $1..." style="flex:1;padding:5px 8px;font-size:12px;">
+                <select class="qbar-select" id="customBadgeStyle" style="height:32px;">
+                  <option value="mono">Mono</option>
+                  <option value="gold">Gold</option>
+                  <option value="cyber">Cyber</option>
+                  <option value="red">Alert</option>
+                </select>
+                <button type="button" class="cmd-btn primary" id="customBadgeAddBtn" style="height:32px;padding:0 10px;">+</button>
+              </div>
+              <div class="sec-subhead">MOOW STICKER PACK</div>
+              <div class="drawer-grid-3" id="drawerStickerGrid"></div>
+            </div>
+
+            <!-- Panel: FX, Overlays, Frames, Watermark -->
+            <div class="drawer-panel" id="panelFx">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="sec-subhead" style="margin:0;">PHOTO FILTERS</span>
+                <button type="button" class="px-btn-sm" id="drawerFineTuneFxBtn">Fine-Tune ↗</button>
+              </div>
+              <div class="drawer-grid-2" id="drawerQuickFilters">
+                <button type="button" class="fx-opt-btn active" data-qfx="Clear">☀️ Normal</button>
+                <button type="button" class="fx-opt-btn" data-qfx="Noir">🎬 Noir B&amp;W</button>
+                <button type="button" class="fx-opt-btn" data-qfx="Frost">❄️ Polar Frost</button>
+                <button type="button" class="fx-opt-btn" data-qfx="DeepFry">🔥 Deep Fried</button>
+                <button type="button" class="fx-opt-btn" data-qfx="CyberNeon">⚡ Cyber Neon</button>
+                <button type="button" class="fx-opt-btn" data-qfx="Terminal">🟢 ALGO Terminal</button>
+                <button type="button" class="fx-opt-btn" data-qfx="VHS">📼 VHS 90s</button>
+                <button type="button" class="fx-opt-btn" data-qfx="GoldenHour">🌅 Golden Sun</button>
+              </div>
+
+              <div class="sec-subhead">VISUAL OVERLAYS</div>
+              <div class="drawer-grid-2" id="drawerOverlaysGrid">
+                <button type="button" class="fx-opt-btn active" data-fxoverlay="none">🚫 None</button>
+                <button type="button" class="fx-opt-btn" data-fxoverlay="candles">📈 God Candles</button>
+                <button type="button" class="fx-opt-btn" data-fxoverlay="speedlines">💥 Speed Lines</button>
+                <button type="button" class="fx-opt-btn" data-fxoverlay="matrix">🟢 Matrix Code</button>
+                <button type="button" class="fx-opt-btn" data-fxoverlay="vhs">📼 Retro VHS</button>
+                <button type="button" class="fx-opt-btn" data-fxoverlay="sniper">🎯 Sniper Scope</button>
+                <button type="button" class="fx-opt-btn" data-fxoverlay="lightning">⚡ Lightning</button>
+                <button type="button" class="fx-opt-btn" data-fxoverlay="halftone_pop">💥 Comic Dots</button>
+              </div>
+
+              <div class="sec-subhead">CANVAS FRAMES</div>
+              <div class="drawer-grid-2" id="drawerFramesGrid">
+                <button type="button" class="fx-opt-btn active" data-frame="none">🚫 No Frame</button>
+                <button type="button" class="fx-opt-btn" data-frame="matte">𝕏 Social Matte</button>
+                <button type="button" class="fx-opt-btn" data-frame="polaroid">📷 Polaroid</button>
+                <button type="button" class="fx-opt-btn" data-frame="comic">💥 Comic Ink</button>
+                <button type="button" class="fx-opt-btn" data-frame="gold">👑 Gold Foil</button>
+                <button type="button" class="fx-opt-btn" data-frame="matrix_border">📟 Terminal</button>
+                <button type="button" class="fx-opt-btn" data-frame="vintage_film">🎞️ 35mm Film</button>
+                <button type="button" class="fx-opt-btn" data-frame="danger_hazard">🚧 Hazard Tape</button>
+              </div>
+
+              <div class="sec-subhead">BACKGROUND FIT &amp; ORIENTATION</div>
+              <div style="display:flex;gap:6px;" id="drawerBgFitRow">
+                <button type="button" class="chip-btn active" data-bgfit="cover" style="flex:1;">Cover</button>
+                <button type="button" class="chip-btn" data-bgfit="contain" style="flex:1;">Contain</button>
+                <button type="button" class="cmd-btn" id="drawerFlipHBtn">↔ H</button>
+                <button type="button" class="cmd-btn" id="drawerFlipVBtn">↕ V</button>
+              </div>
+              <div class="field-row">
+                <div class="field-head"><label for="drawerBgZoom">BG ZOOM</label><span class="field-val" id="drawerBgZoomVal">100%</span></div>
+                <input type="range" class="studio-range" id="drawerBgZoom" min="100" max="200" step="5" value="100">
+              </div>
+              <div class="sec-subhead">WATERMARK (SMALL BADGE)</div>
+              <div class="drawer-grid-2" id="drawerWatermarkGrid">
+                <button type="button" class="fx-opt-btn active" data-wm="none">🚫 Off</button>
+                <button type="button" class="fx-opt-btn" data-wm="corner-token">⬛ Dark Pill</button>
+                <button type="button" class="fx-opt-btn" data-wm="corner-light">⬜ Light Pill</button>
+                <button type="button" class="fx-opt-btn" data-wm="custom">✏️ Custom Tag…</button>
+              </div>
+              <div style="display:flex;gap:5px;margin-top:6px;" id="drawerWmCornerRow">
+                <button type="button" class="chip-btn active" data-wmc="br" style="flex:1;">↘ BR</button>
+                <button type="button" class="chip-btn" data-wmc="bl" style="flex:1;">↙ BL</button>
+                <button type="button" class="chip-btn" data-wmc="tr" style="flex:1;">↗ TR</button>
+                <button type="button" class="chip-btn" data-wmc="tl" style="flex:1;">↖ TL</button>
+              </div>
+            </div>
+
+            <!-- Panel: Animate -->
+            <div class="drawer-panel" id="panelAnimate">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="sec-subhead" style="margin:0;">LOOP ANIMATIONS</span>
+                <div style="display:flex;gap:4px;">
+                  <button type="button" class="px-btn-sm" id="drawerAnimPlayBtn">⏸ PAUSE</button>
+                  <button type="button" class="px-btn-sm" id="drawerOpenAnimStudioBtn">STUDIO ↗</button>
+                </div>
+              </div>
+              <div class="drawer-grid-2" id="drawerAnimQuickGrid">
+                <button type="button" class="fx-opt-btn active" data-anim="none">🚫 Static</button>
+                <button type="button" class="fx-opt-btn" data-anim="glitch">👾 Glitch Slice</button>
+                <button type="button" class="fx-opt-btn" data-anim="shake">📳 Hype Shake</button>
+                <button type="button" class="fx-opt-btn" data-anim="pulse">💓 Bass Pulse</button>
+                <button type="button" class="fx-opt-btn" data-anim="zoom_burst">🔍 Hype Zoom</button>
+                <button type="button" class="fx-opt-btn" data-anim="wobble">🌀 Wobble</button>
+                <button type="button" class="fx-opt-btn" data-anim="bounce">🏀 Bounce</button>
+                <button type="button" class="fx-opt-btn" data-anim="snow_fall">❄️ Arctic Snow</button>
+                <button type="button" class="fx-opt-btn" data-anim="aurora_sky">🌌 Aurora Sky</button>
+                <button type="button" class="fx-opt-btn" data-anim="money_fall">💸 $MOOW Rain</button>
+                <button type="button" class="fx-opt-btn" data-anim="matrix_fall">🟢 Matrix Rain</button>
+                <button type="button" class="fx-opt-btn" data-anim="candle_pump">📈 God Candles</button>
+                <button type="button" class="fx-opt-btn" data-anim="fire_rise">🔥 Inferno</button>
+                <button type="button" class="fx-opt-btn" data-anim="confetti_fall">🎊 Confetti</button>
+                <button type="button" class="fx-opt-btn" data-anim="fireworks_ath">🎆 Fireworks</button>
+                <button type="button" class="fx-opt-btn" data-anim="meteor_shower">☄️ Meteors</button>
+                <button type="button" class="fx-opt-btn" data-anim="diamond_glimmer">💎 Diamond Glint</button>
+                <button type="button" class="fx-opt-btn" data-anim="star_warp">🚀 Star Warp</button>
+                <button type="button" class="fx-opt-btn" data-anim="thunder_flash">🌩️ Lightning</button>
+                <button type="button" class="fx-opt-btn" data-anim="hologram_scan">🛸 Hologram</button>
+                <button type="button" class="fx-opt-btn" data-anim="synthwave_grid">🌆 Synthwave</button>
+                <button type="button" class="fx-opt-btn" data-anim="laser_pulse">🔴 Laser Pulse</button>
+                <button type="button" class="fx-opt-btn" data-anim="party_hue">🌈 RGB Rave</button>
+                <button type="button" class="fx-opt-btn" data-anim="disco_prisms">🪩 Disco Prisms</button>
+              </div>
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="drawerAnimSpeed">SPEED</label>
+                  <span class="field-val" id="drawerAnimSpeedVal">1.0×</span>
+                </div>
+                <input type="range" class="studio-range" id="drawerAnimSpeed" min="0.5" max="2.5" step="0.25" value="1">
+              </div>
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="drawerAnimIntensity">INTENSITY</label>
+                  <span class="field-val" id="drawerAnimIntensityVal">75%</span>
+                </div>
+                <input type="range" class="studio-range" id="drawerAnimIntensity" min="15" max="100" step="5" value="75">
+              </div>
+            </div>
+
+            <!-- Panel: Draw & Shapes -->
+            <div class="drawer-panel" id="panelDraw">
+              <div class="sec-subhead" style="margin-top:0;">PAINT &amp; CALLOUT TOOLS</div>
+              <div class="drawer-grid-2" id="drawerDrawToolGrid">
+                <button type="button" class="fx-opt-btn" data-dtool="brush">✏️ Free Brush</button>
+                <button type="button" class="fx-opt-btn" data-dtool="highlighter">🖍️ Highlighter</button>
+                <button type="button" class="fx-opt-btn" data-dtool="arrow">↗ Arrow</button>
+                <button type="button" class="fx-opt-btn" data-dtool="circle">⭕ Circle</button>
+                <button type="button" class="fx-opt-btn" data-dtool="rect">⬜ Rectangle</button>
+                <button type="button" class="fx-opt-btn" data-dtool="laser">🔴 Laser Eyes</button>
+                <button type="button" class="fx-opt-btn" data-dtool="starburst">💥 Starburst</button>
+                <button type="button" class="fx-opt-btn" data-dtool="blur">💧 Pixel Blur</button>
+                <button type="button" class="fx-opt-btn" data-dtool="censor">▬ Censor Bar</button>
+                <button type="button" class="fx-opt-btn" data-dtool="hand">↖ Select Mode</button>
+              </div>
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="drawerBrushSize">STROKE / BRUSH SIZE</label>
+                  <span class="field-val" id="drawerBrushSizeVal">6px</span>
+                </div>
+                <input type="range" class="studio-range" id="drawerBrushSize" min="2" max="28" value="6">
+              </div>
+              <div class="sec-subhead">INK COLOR</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" id="drawerBrushSwatches">
+                <button type="button" class="swatch-dot" data-color="#ffffff" style="background:#ffffff;" aria-label="White ink"></button>
+                <button type="button" class="swatch-dot" data-color="#000000" style="background:#000000;" aria-label="Black ink"></button>
+                <button type="button" class="swatch-dot" data-color="#ef4444" style="background:#ef4444;" aria-label="Red ink"></button>
+                <button type="button" class="swatch-dot" data-color="#facc15" style="background:#facc15;" aria-label="Yellow ink"></button>
+                <button type="button" class="swatch-dot" data-color="#10b981" style="background:#10b981;" aria-label="Green ink"></button>
+                <button type="button" class="swatch-dot" data-color="#3b82f6" style="background:#3b82f6;" aria-label="Blue ink"></button>
+                <button type="button" class="swatch-dot" data-color="#ec4899" style="background:#ec4899;" aria-label="Pink ink"></button>
+              </div>
+              <button type="button" class="cmd-btn" id="drawerClearDrawBtn" style="margin-top:6px;">🧹 Clear Drawn Strokes</button>
+            </div>
+
+            <!-- Panel: Viral Formats & Signal Pills -->
+            <div class="drawer-panel" id="panelFormats">
+              <div class="sec-subhead" style="margin-top:0;">1-TAP VIRAL FORMATS</div>
+              <div style="display:flex;flex-direction:column;gap:6px;" id="drawerFormatBtns">
+                <button type="button" class="cmd-btn" data-dformat="x_post">𝕏 Tweet / X Post Card</button>
+                <button type="button" class="cmd-btn" data-dformat="breaking_news">🚨 Breaking News Ticker</button>
+                <button type="button" class="cmd-btn" data-dformat="white_caption">📰 Crisp Caption Headline</button>
+                <button type="button" class="cmd-btn" data-dformat="battle_split">⚔️ Paper vs Diamond Split</button>
+                <button type="button" class="cmd-btn" data-dformat="certified_bull">💎 Certified Diamond Stamp</button>
+              </div>
+              <div class="sec-subhead">CRYPTO SIGNAL PILLS</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;" id="drawerSignalPills">
+                <button type="button" class="chip-btn" data-sig="0% TAX · FAIR LAUNCH|mono">+ 0% TAX</button>
+                <button type="button" class="chip-btn" data-sig="$MOOW SEASON 🚀|cyber">+ SEASON 🚀</button>
+                <button type="button" class="chip-btn" data-sig="ALGORAND × QWOOP.FUN|gold">+ ALGORAND</button>
+                <button type="button" class="chip-btn" data-sig="WHALE ALERT 🐋|red">+ WHALE ALERT</button>
+              </div>
+              <div class="sec-subhead">INSTANT GENERATORS</div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="cmd-btn primary" id="drawerMagicBtn" style="flex:1;">🎲 Magic Meme</button>
+                <button type="button" class="cmd-btn" id="drawerOpenAiBtn" style="flex:1;">🪄 AI Wizard</button>
+              </div>
+            </div>
+
+            <!-- Panel: Canvas Layout, Ratio & Alignment -->
+            <div class="drawer-panel" id="panelLayout">
+              <div class="sec-subhead" style="margin-top:0;">CANVAS ASPECT RATIO</div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;" id="drawerRatioBtns">
+                <button type="button" class="chip-btn active" data-dratio="original">Auto</button>
+                <button type="button" class="chip-btn" data-dratio="1:1">1:1</button>
+                <button type="button" class="chip-btn" data-dratio="9:16">9:16</button>
+                <button type="button" class="chip-btn" data-dratio="16:9">16:9</button>
+                <button type="button" class="chip-btn" data-dratio="4:5">4:5</button>
+              </div>
+              <div class="sec-subhead">CANVAS BACKDROP COLOR</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" id="drawerBgSwatches">
+                <button type="button" class="swatch-dot" data-bgcolor="#000000" style="background:#000000;" aria-label="Black backdrop"></button>
+                <button type="button" class="swatch-dot" data-bgcolor="#ffffff" style="background:#ffffff;" aria-label="White backdrop"></button>
+                <button type="button" class="swatch-dot" data-bgcolor="#0ea5e9" style="background:#0ea5e9;" aria-label="Ice blue backdrop"></button>
+                <button type="button" class="swatch-dot" data-bgcolor="#10b981" style="background:#10b981;" aria-label="Green backdrop"></button>
+                <button type="button" class="swatch-dot" data-bgcolor="#ef4444" style="background:#ef4444;" aria-label="Red backdrop"></button>
+                <button type="button" class="swatch-dot" data-bgcolor="#facc15" style="background:#facc15;" aria-label="Gold backdrop"></button>
+                <button type="button" class="swatch-dot" data-bgcolor="#6d28d9" style="background:#6d28d9;" aria-label="Purple backdrop"></button>
+              </div>
+              <div class="sec-subhead">ALIGNMENT &amp; GUIDES</div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <button type="button" class="cmd-btn" id="drawerCenterLayerBtn">⌖ Center Selected Layer</button>
+                <button type="button" class="cmd-btn" id="drawerToggleGridBtn"># Toggle Rule-of-Thirds Grid</button>
+                <button type="button" class="cmd-btn" id="drawerSwapBgBtn">🔄 Swap Random Template</button>
+                <button type="button" class="cmd-btn" id="drawerResetLayersBtn">🗑️ Clear All Layers</button>
+              </div>
+            </div>
+
+            <!-- Panel: Layers (shortcut mirror) -->
+            <div class="drawer-panel" id="panelLayers">
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="cmd-btn" id="drawerSaveDraftBtn" style="flex:1;">💾 Save Draft</button>
+                <button type="button" class="cmd-btn" id="drawerLoadDraftBtn" style="flex:1;">📂 Load Draft</button>
+              </div>
+              <div class="layers-stack" id="drawerLayersList"></div>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- Center Stage Area -->
+        <div class="stage-center" id="stageCenter">
+
+          <!-- Floating Contextual Quick Bar -->
+          <div class="layer-quickbar" id="layerQuickBar" aria-label="Selected Layer Quick Actions">
+            <div id="qbarTextControls" style="display:flex;align-items:center;gap:6px;">
+              <select class="qbar-select" id="qbarFont" aria-label="Font Family">
+                <option value="Impact, Anton, sans-serif">Impact</option>
+                <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                <option value="'Bangers', cursive">Bangers (Comic)</option>
+                <option value="'Fredoka', sans-serif">Fredoka</option>
+                <option value="'Lilita One', cursive">Lilita One</option>
+                <option value="'Space Mono', monospace">Space Mono</option>
+              </select>
+              <button type="button" class="qbar-btn" id="qbarSizeDown" title="Smaller Font">A-</button>
+              <span id="qbarSizeVal" style="font-family:var(--font-mono);font-size:11px;min-width:26px;text-align:center;">48</span>
+              <button type="button" class="qbar-btn" id="qbarSizeUp" title="Larger Font">A+</button>
+              <div style="display:flex;gap:4px;align-items:center;" id="qbarColors">
+                <button type="button" class="swatch-dot" data-color="#ffffff" style="background:#ffffff" aria-label="White"></button>
+                <button type="button" class="swatch-dot" data-color="#000000" style="background:#000000" aria-label="Black"></button>
+                <button type="button" class="swatch-dot" data-color="#ffd700" style="background:#ffd700" aria-label="Gold"></button>
+                <button type="button" class="swatch-dot" data-color="#10b981" style="background:#10b981" aria-label="Green"></button>
+                <button type="button" class="swatch-dot" data-color="#ef4444" style="background:#ef4444" aria-label="Red"></button>
+                <button type="button" class="swatch-dot" data-color="#38bdf8" style="background:#38bdf8" aria-label="Ice Cyan"></button>
+              </div>
+              <button type="button" class="qbar-btn" data-tpreset="classic">Classic</button>
+              <button type="button" class="qbar-btn" data-tpreset="comic">Comic</button>
+              <button type="button" class="qbar-btn" data-tpreset="pixel">Pixel</button>
+              <button type="button" class="qbar-btn" data-tpreset="box">Box</button>
+              <button type="button" class="qbar-btn" id="qbarCaseBtn" title="Toggle Uppercase">ABC</button>
+              <button type="button" class="qbar-btn" id="qbarAlignBtn" title="Cycle Align">≡</button>
+            </div>
+
+            <div id="qbarObjectControls" style="display:none;align-items:center;gap:6px;">
+              <button type="button" class="qbar-btn" id="qbarFlipHBtn">⇄ Flip H</button>
+              <button type="button" class="qbar-btn" id="qbarFlipVBtn">⇅ Flip V</button>
+              <button type="button" class="qbar-btn" id="qbarGlowBtn">✨ Glow</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:5px;margin-left:auto;">
+              <button type="button" class="qbar-btn" id="qbarDupBtn" title="Duplicate (Ctrl/Cmd+D)">⧉ Dup</button>
+              <button type="button" class="qbar-btn" id="qbarFrontBtn" title="Bring to Front">⬆ Front</button>
+              <button type="button" class="qbar-btn" id="qbarLockBtn" title="Lock / Unlock">🔒</button>
+              <button type="button" class="qbar-btn danger" id="qbarDelBtn" title="Delete Layer (Del)">🗑️</button>
+              <button type="button" class="qbar-btn" id="qbarDeselectBtn" title="Deselect">✕</button>
+            </div>
+          </div>
+
+          <!-- Stage Viewport + Tool Strip -->
+          <div class="stage-viewport" id="stageViewport">
+
+            <!-- Vertical Drawing & Vector Tool Strip -->
+            <div class="tool-strip" id="toolStrip" role="toolbar" aria-label="Canvas Drawing Tools">
+              <button type="button" class="tool-btn active" data-tool="hand" title="Select &amp; Move (V)" aria-label="Select and Move">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 17 2.5-6.5L20 12 4 4z"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="text" title="Add Text (T)" aria-label="Add Text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V4h14v3"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="bubble" title="Speech Bubble (C)" aria-label="Speech Bubble">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </button>
+              <div class="tool-div"></div>
+              <button type="button" class="tool-btn" data-tool="brush" title="Freehand Brush (B)" aria-label="Freehand Brush">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="M15 5l4 4"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="highlighter" title="Highlighter (H)" aria-label="Highlighter">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="eraser" title="Layer Eraser (E)" aria-label="Layer Eraser">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H7L3 16c-.6-.6-.6-1.5 0-2.1l9.9-9.9c.6-.6 1.5-.6 2.1 0l5 5c.6.6.6 1.5 0 2.1L11 20"/><path d="M6 11l7 7"/></svg>
+              </button>
+              <div class="tool-div"></div>
+              <button type="button" class="tool-btn" data-tool="laser" title="Laser Eyes Flare (Z)" aria-label="Laser Eyes Flare">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="burst" title="Comic 100X Starburst (K)" aria-label="Comic Starburst">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 14.9 8.5 22 9.3 16.8 14 18.2 21 12 17.5 5.8 21 7.2 14 2 9.3 9.1 8.5 12 2"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="arrow" title="Arrow Pointer (A)" aria-label="Arrow Pointer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="9 5 19 5 19 15"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="line" title="Straight Line (L)" aria-label="Straight Line">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="20" x2="20" y2="4"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="rect" title="Rectangle (U)" aria-label="Rectangle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="1"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="circle" title="Circle / Ring (O)" aria-label="Circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>
+              </button>
+              <div class="tool-div"></div>
+              <button type="button" class="tool-btn" data-tool="blur" title="Blur / Pixelate Region (P)" aria-label="Blur Region">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.7 6.8a7.5 7.5 0 1 1-11.4 0L12 2.7z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="censor" title="Censor Bar (X)" aria-label="Censor Bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="1" fill="currentColor"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="bucket" title="Fill Background / Shape (G)" aria-label="Paint Bucket Fill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="M5 2l5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg>
+              </button>
+              <button type="button" class="tool-btn" data-tool="dropper" title="Eyedropper Color Sample (I)" aria-label="Eyedropper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22l1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="M15 6l3-3 3 3-3 3"/><path d="M12 9l3 3"/></svg>
+              </button>
+            </div>
+
+            <!-- The Meme Canvas Stage -->
+            <div class="stage-frame" id="stageFrame" aria-label="Interactive Meme Stage">
+              <div class="stage-bg-layer" id="stageBgLayer"></div>
+              <img class="stage-bg-img" id="stageBgImg" alt="Meme background">
+              <video class="stage-bg-img stage-bg-video" id="stageBgVideo" muted loop playsinline autoplay preload="auto" style="display:none;"></video>
+              <div class="stage-collage-grid" id="stageCollageGrid"></div>
+              <div class="stage-caption-bar" id="stageCaptionBar"></div>
+              <canvas class="stage-anim-canvas" id="stageAnimCanvas"></canvas>
+              <div class="stage-layers" id="stageLayers"></div>
+              <canvas class="stage-fx-canvas" id="stageFxCanvas"></canvas>
+              <canvas class="stage-draw-canvas" id="stageDrawCanvas"></canvas>
+              <div class="stage-thirds-grid" id="stageThirdsGrid"></div>
+              <div class="snap-guide-v" id="snapV"></div>
+              <div class="snap-guide-h" id="snapH"></div>
+              <div class="selector-box" id="selectorBox">
+                <div class="sel-rotate" data-handle="rot" title="Rotate">↻</div>
+                <div class="sel-handle nw" data-handle="nw"></div>
+                <div class="sel-handle n"  data-handle="n"></div>
+                <div class="sel-handle ne" data-handle="ne"></div>
+                <div class="sel-handle e"  data-handle="e"></div>
+                <div class="sel-handle se" data-handle="se"></div>
+                <div class="sel-handle s"  data-handle="s"></div>
+                <div class="sel-handle sw" data-handle="sw"></div>
+                <div class="sel-handle w"  data-handle="w"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stage Bottom Status Bar -->
+          <div class="stage-statusbar">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="statusToolLabel">TOOL: SELECT (V)</span>
+              <span>·</span>
+              <span id="statusHintLabel">Drag layers · Double-click text to edit</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="px-btn-sm" id="statusGridBtn" title="Toggle Rule-of-Thirds Grid"># GRID</button>
+              <button type="button" class="px-btn-sm" id="statusSwapTplBtn">SWAP TPL</button>
+              <button type="button" class="px-btn-sm" id="statusClearBtn">CLEAR</button>
+              <button type="button" class="px-btn-sm" id="zoomOutBtn" aria-label="Zoom out">-</button>
+              <span id="zoomReadout" style="min-width:40px;text-align:center;">100%</span>
+              <button type="button" class="px-btn-sm" id="zoomInBtn" aria-label="Zoom in">+</button>
+              <button type="button" class="px-btn-sm" id="zoomFitBtn">FIT</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Inspector Panel -->
+        <aside class="studio-inspector mobile-collapsed" id="studioInspector" aria-label="Properties and Color Studio">
+          <div class="inspector-tabs" role="tablist">
+            <button type="button" class="insp-tab active" data-itab="props" role="tab" aria-selected="true">PROPS</button>
+            <button type="button" class="insp-tab" data-itab="color" role="tab" aria-selected="false">COLOR</button>
+            <button type="button" class="insp-tab" data-itab="layers" role="tab" aria-selected="false">LAYERS (<span id="inspLayersCount">0</span>)</button>
+            <button type="button" class="insp-close-btn" id="inspectorCloseBtn" aria-label="Close inspector">[X]</button>
+          </div>
+          <div class="inspector-body">
+
+            <!-- Tab 1: Selected Layer Properties -->
+            <div class="insp-pane active" id="inspPropsPane">
+              <div id="inspEmptyState" style="padding:20px 8px;text-align:center;color:var(--mute);font-family:var(--font-mono);font-size:12px;border:1px dashed var(--line-strong);">
+                Select a layer on the canvas to edit typography, stroke, opacity, glow, or per-layer loop animations.
+                <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">
+                  <button type="button" class="cmd-btn primary" id="inspQuickAddTextBtn">+ Add Text Layer</button>
+                  <button type="button" class="cmd-btn" id="inspQuickAddStickerBtn">+ Pick Moow Sticker</button>
+                </div>
+              </div>
+              <div id="inspControlsMount" style="display:none;flex-direction:column;gap:12px;"></div>
+            </div>
+
+            <!-- Tab 2: HSV Color & Brush Studio -->
+            <div class="insp-pane" id="inspColorPane">
+              <div class="field-head">
+                <span>COLOR STUDIO</span>
+                <span>HSV / RGB</span>
+              </div>
+              <div class="hsv-box" id="hsvBox">
+                <canvas class="hsv-canvas" id="hsvCanvas" width="260" height="130"></canvas>
+                <div class="hsv-handle" id="hsvHandle"></div>
+              </div>
+              <div class="hue-bar" id="hueBar">
+                <div class="hue-thumb" id="hueThumb"></div>
+              </div>
+              <div class="hex-row">
+                <div class="hex-chip" id="hexChip"></div>
+                <input type="text" class="studio-input" id="hexInput" value="#FFFFFF" maxlength="7" aria-label="HEX color" style="font-family:var(--font-mono);text-transform:uppercase;">
+                <button type="button" class="px-btn-sm" id="hexCopyBtn" title="Copy HEX">COPY</button>
+              </div>
+              <div class="num-grid-3">
+                <div class="num-cell"><span>H</span><input type="number" id="inpH" min="0" max="360" value="0" aria-label="Hue"></div>
+                <div class="num-cell"><span>S</span><input type="number" id="inpS" min="0" max="100" value="0" aria-label="Saturation"></div>
+                <div class="num-cell"><span>V</span><input type="number" id="inpV" min="0" max="100" value="100" aria-label="Value"></div>
+              </div>
+              <div class="num-grid-3">
+                <div class="num-cell"><span>R</span><input type="number" id="inpR" min="0" max="255" value="255" aria-label="Red"></div>
+                <div class="num-cell"><span>G</span><input type="number" id="inpG" min="0" max="255" value="255" aria-label="Green"></div>
+                <div class="num-cell"><span>B</span><input type="number" id="inpB" min="0" max="255" value="255" aria-label="Blue"></div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="paletteSelect">PALETTE</label>
+                  <select class="qbar-select" id="paletteSelect" style="height:24px;font-size:11px;">
+                    <option value="moow">Moow Mono</option>
+                    <option value="cyber">Algo Cyber</option>
+                    <option value="classic">Meme Classic</option>
+                    <option value="pastel">Arctic Pastel</option>
+                  </select>
+                </div>
+                <div class="palette-grid" id="paletteGrid"></div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-head">
+                  <label for="brushSizeSlider">BRUSH / STROKE SIZE</label>
+                  <span class="field-val" id="brushSizeVal">6 px</span>
+                </div>
+                <input type="range" class="studio-range" id="brushSizeSlider" min="1" max="64" value="6">
+              </div>
+
+              <div class="field-row" id="shapeStyleRow">
+                <div class="field-head"><span>SHAPE STYLE</span></div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;" id="shapeStyleBtns">
+                  <button type="button" class="chip-btn active" data-sstyle="stroke">Outline</button>
+                  <button type="button" class="chip-btn" data-sstyle="fill">Solid</button>
+                  <button type="button" class="chip-btn" data-sstyle="both">Both</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Layers Stack & Drafts -->
+            <div class="insp-pane" id="inspLayersPane">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="cmd-btn" id="inspSaveDraftBtn" style="flex:1;">💾 Save</button>
+                <button type="button" class="cmd-btn" id="inspLoadDraftBtn" style="flex:1;">📂 Load</button>
+                <button type="button" class="cmd-btn" id="inspShowAllBtn">👁️ Show</button>
+                <button type="button" class="cmd-btn" id="inspClearAllBtn">🗑️ Clear</button>
+              </div>
+              <div class="layers-stack" id="inspLayersList"></div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================================================================
+       NATIVE <DIALOG> MODALS
+       ================================================================== -->
+
+  <!-- 1. Templates Vault Dialog -->
+  <dialog id="templatesDialog" class="studio-dialog" closedby="any" aria-labelledby="templatesDlgTitle">
+    <div class="dlg-head">
+      <h2 id="templatesDlgTitle" class="dlg-title">MOOW TEMPLATES VAULT (1,051)</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="templatesDialog" aria-label="Close templates vault">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input type="search" class="studio-input" id="modalTplSearch" placeholder="Search 1,051 blank templates, artworks, WebM or tags..." style="flex:1;min-width:200px;" autofocus>
+        <button type="button" class="cmd-btn" id="modalTplShuffleBtn">🎲 Random</button>
+      </div>
+      <div class="chip-scroll" id="modalTplCats">
+        <button type="button" class="chip-btn active" data-cat="all">All (1,051)</button>
+        <button type="button" class="chip-btn" data-cat="template">📝 Templates (61)</button>
+        <button type="button" class="chip-btn" data-cat="video">🎬 Video (287)</button>
+        <button type="button" class="chip-btn" data-cat="degen">Degen</button>
+        <button type="button" class="chip-btn" data-cat="crypto">Crypto</button>
+        <button type="button" class="chip-btn" data-cat="qwoop-fun">qwoop.fun</button>
+        <button type="button" class="chip-btn" data-cat="algorand">Algorand</button>
+      </div>
+      <div class="dlg-grid-templates" id="modalTplGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- 2. Export Studio Dialog -->
+  <dialog id="exportDialog" class="studio-dialog narrow" closedby="any" aria-labelledby="exportDlgTitle">
+    <div class="dlg-head">
+      <h2 id="exportDlgTitle" class="dlg-title">EXPORT MOOW MEME</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="exportDialog" aria-label="Close export modal">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body">
+      <div class="export-preview-stage" id="exportPreviewStage">
+        <img id="exportPreviewImg" alt="Rendered meme preview">
+        <canvas id="exportPreviewCanvas" aria-label="Rendered meme preview canvas" style="display:none;"></canvas>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span id="exportMetaLabel" style="font-family:var(--font-mono);font-size:11px;color:var(--mute);">PNG · 1024PX</span>
+        <button type="button" class="px-btn-sm" id="exportFullSizeBtn">⛶ FULL SIZE</button>
+      </div>
+
+      <div class="field-row">
+        <div class="field-head"><span>FILE FORMAT</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="exportFmtChips">
+          <button type="button" class="chip-btn active" data-fmt="png">PNG (Lossless)</button>
+          <button type="button" class="chip-btn" data-fmt="jpeg">JPG</button>
+          <button type="button" class="chip-btn" data-fmt="webp">WebP</button>
+          <button type="button" class="chip-btn" data-fmt="gif">Animated GIF</button>
+          <button type="button" class="chip-btn" data-fmt="webm">WebM Video</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-head"><span>OUTPUT RESOLUTION</span></div>
+        <div style="display:flex;gap:6px;" id="exportResChips">
+          <button type="button" class="chip-btn" data-res="512">512 px</button>
+          <button type="button" class="chip-btn active" data-res="1024">1024 px (HD)</button>
+          <button type="button" class="chip-btn" data-res="2048">2048 px (2K)</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field-head">
+          <label for="exportWmOpacity">WATERMARK ($MOOW)</label>
+          <span class="field-val" id="exportWmOpacityVal">OFF</span>
+        </div>
+        <div class="wm-export-row">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;" id="exportWmChips">
+            <button type="button" class="chip-btn active" data-wm="none">OFF</button>
+            <button type="button" class="chip-btn" data-wm="corner-token">Dark Pill</button>
+            <button type="button" class="chip-btn" data-wm="corner-light">Light Pill</button>
+            <button type="button" class="chip-btn" data-wm="custom">Custom Tag</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="chip-btn" id="exportWmCornerBtn" title="Cycle watermark corner">↘ BR</button>
+            <input type="range" class="studio-range" id="exportWmOpacity" min="10" max="100" value="55" style="flex:1;">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-foot" style="justify-content:space-between;flex-wrap:wrap;">
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="cmd-btn" id="exportCopyBtn">📋 Copy</button>
+        <button type="button" class="cmd-btn" id="exportShareXBtn">𝕏 Share</button>
+      </div>
+      <button type="button" class="b b-sm step4" id="exportDownloadBtn" autofocus>Download Meme ↓</button>
+    </div>
+  </dialog>
+
+  <!-- 3. Full Size Preview Dialog -->
+  <dialog id="fullSizeDialog" class="studio-dialog" closedby="any" aria-labelledby="fullSizeDlgTitle">
+    <div class="dlg-head">
+      <h2 id="fullSizeDlgTitle" class="dlg-title">FULL RESOLUTION PREVIEW</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="fullSizeDialog">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body" style="align-items:center;background:var(--studio-mat);">
+      <img id="fullSizeImg" alt="Full resolution meme" style="max-width:100%;max-height:70dvh;object-fit:contain;">
+      <canvas id="fullSizeCanvas" aria-label="Full resolution meme canvas" style="display:none;max-width:100%;max-height:70dvh;width:auto;height:auto;object-fit:contain;"></canvas>
+    </div>
+  </dialog>
+
+  <!-- 4. AI Caption Wizard Dialog -->
+  <dialog id="aiWizardDialog" class="studio-dialog" closedby="any" aria-labelledby="aiWizardTitle">
+    <div class="dlg-head">
+      <h2 id="aiWizardTitle" class="dlg-title">🪄 AI MOOW CAPTION WIZARD</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="aiWizardDialog">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body">
+      <div style="display:flex;gap:8px;">
+        <input type="text" class="studio-input" id="aiTopicInput" placeholder="Enter any topic (e.g. '0% tax', '3AM charts', 'qwoop.fun × Moow')..." autofocus>
+        <button type="button" class="cmd-btn primary" id="aiGenerateBtn">⚡ Generate</button>
+      </div>
+      <div class="chip-scroll" id="aiTopicChips">
+        <button type="button" class="chip-btn active" data-topic="moow">🐱 $MOOW Fair Launch</button>
+        <button type="button" class="chip-btn" data-topic="noot">👑 Nine Lives Army</button>
+        <button type="button" class="chip-btn" data-topic="layerzero">🅰️ Algorand &amp; $MOOW</button>
+        <button type="button" class="chip-btn" data-topic="candle">📈 God Candle</button>
+        <button type="button" class="chip-btn" data-topic="dip">📉 Buying The Dip</button>
+        <button type="button" class="chip-btn" data-topic="diamond">💎 Diamond Paws</button>
+        <button type="button" class="chip-btn" data-topic="chart3am">☕ 3AM Chart Watch</button>
+      </div>
+      <div class="chip-scroll" id="aiVibeChips">
+        <button type="button" class="chip-btn active" data-vibe="chad">🔥 Chad Bull</button>
+        <button type="button" class="chip-btn" data-vibe="sarcastic">😂 Sarcastic</button>
+        <button type="button" class="chip-btn" data-vibe="web3">🧠 200 IQ Web3</button>
+        <button type="button" class="chip-btn" data-vibe="rekt">💀 Copium / Rekt</button>
+        <button type="button" class="chip-btn" data-vibe="oneliner">𝕏 One-Liner</button>
+      </div>
+      <div class="dlg-grid-cards" id="aiResultsGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- 5. Viral Caption Deck Dialog -->
+  <dialog id="captionDeckDialog" class="studio-dialog" closedby="any" aria-labelledby="captionDeckTitle">
+    <div class="dlg-head">
+      <h2 id="captionDeckTitle" class="dlg-title">📜 VIRAL CAPTION DECK</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="captionDeckDialog">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body">
+      <input type="search" class="studio-input" id="deckSearchInput" placeholder="Search punchlines..." autofocus>
+      <div class="chip-scroll" id="deckCats">
+        <button type="button" class="chip-btn active" data-cat="all">All</button>
+        <button type="button" class="chip-btn" data-cat="moow">Moow Lore</button>
+        <button type="button" class="chip-btn" data-cat="nillyfun">qwoop.fun</button>
+        <button type="button" class="chip-btn" data-cat="omnichain">Algorand</button>
+        <button type="button" class="chip-btn" data-cat="degen">Degen</button>
+      </div>
+      <div class="dlg-grid-cards" id="deckResultsGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- 6. Viral Meme Formats Dialog -->
+  <dialog id="formatsDialog" class="studio-dialog" closedby="any" aria-labelledby="formatsDlgTitle">
+    <div class="dlg-head">
+      <h2 id="formatsDlgTitle" class="dlg-title">📰 VIRAL MEME LAYOUTS</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="formatsDialog">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body">
+      <div class="dlg-grid-cards" id="formatsGrid">
+        <button type="button" class="dlg-card" data-format="twitter">
+          <span class="px" style="font-size:11px;">𝕏 POST CARD</span>
+          <strong style="font-size:14px;">Verified X / Tweet Card</strong>
+          <span style="font-size:12px;color:var(--mute);">Floating @moowfun style X post card with bold punchline.</span>
+        </button>
+        <button type="button" class="dlg-card" data-format="breaking">
+          <span class="px" style="font-size:11px;">ALERT 🚨</span>
+          <strong style="font-size:14px;">Breaking News Chyron</strong>
+          <span style="font-size:12px;color:var(--mute);">Live red broadcast banner &amp; scrolling ticker bar at bottom.</span>
+        </button>
+        <button type="button" class="dlg-card" data-format="caption_header">
+          <span class="px" style="font-size:11px;">CLEAN ✨</span>
+          <strong style="font-size:14px;">Top Caption Pill Bar</strong>
+          <span style="font-size:12px;color:var(--mute);">Crisp white top caption box with dark bold headline.</span>
+        </button>
+        <button type="button" class="dlg-card" data-format="certified_bull">
+          <span class="px" style="font-size:11px;">SEAL 💎</span>
+          <strong style="font-size:14px;">Diamond Paws Seal</strong>
+          <span style="font-size:12px;color:var(--mute);">Stamps a certified Nine Lives Diamond Paws conviction badge.</span>
+        </button>
+        <button type="button" class="dlg-card" data-format="battle_split">
+          <span class="px" style="font-size:11px;">VS ⚔️</span>
+          <strong style="font-size:14px;">Paper Hands vs Diamond Paws</strong>
+          <span style="font-size:12px;color:var(--mute);">Dual high-contrast red vs green comparison banners.</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 7. Filters & Adjustments Dialog -->
+  <dialog id="filtersDialog" class="studio-dialog narrow" closedby="any" aria-labelledby="filtersDlgTitle">
+    <div class="dlg-head">
+      <h2 id="filtersDlgTitle" class="dlg-title">✨ FILTERS &amp; COLOR GRADE</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="filtersDialog">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body">
+      <div class="sec-subhead" style="margin-top:0;">1-CLICK PRESETS</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="modalFilterPresets"></div>
+      <div class="sec-subhead">MANUAL ADJUSTMENTS</div>
+      <div id="modalFilterSliders" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="cmd-btn" id="filtersResetBtn">Reset All</button>
+      <button type="button" class="cmd-btn primary" data-close-dialog="filtersDialog" autofocus>Done</button>
+    </div>
+  </dialog>
+
+  <!-- 8. GIF Animation Studio Dialog -->
+  <dialog id="animateDialog" class="studio-dialog" closedby="any" aria-labelledby="animateDlgTitle">
+    <div class="dlg-head">
+      <h2 id="animateDlgTitle" class="dlg-title">🎞️ GIF &amp; LOOP ANIMATION STUDIO</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="animateDialog">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body">
+      <div class="field-row">
+        <div class="field-head"><span>ANIMATION TARGET</span></div>
+        <div class="chip-scroll" id="animTargetChips"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;">
+        <div class="field-row">
+          <div class="field-head"><label for="animSpeedRange">SPEED</label><span class="field-val" id="animSpeedVal">1.0×</span></div>
+          <input type="range" class="studio-range" id="animSpeedRange" min="0.5" max="2.5" step="0.25" value="1">
+        </div>
+        <div class="field-row">
+          <div class="field-head"><label for="animIntensityRange">INTENSITY</label><span class="field-val" id="animIntensityVal">75%</span></div>
+          <input type="range" class="studio-range" id="animIntensityRange" min="15" max="100" step="5" value="75">
+        </div>
+        <div class="field-row">
+          <div class="field-head"><label for="animDurationRange">DURATION</label><span class="field-val" id="animDurationVal">2.0s</span></div>
+          <input type="range" class="studio-range" id="animDurationRange" min="0.5" max="3.0" step="0.25" value="2.0">
+        </div>
+        <div class="field-row">
+          <div class="field-head"><label for="animFramesRange">GIF FRAMES</label><span class="field-val" id="animFramesVal">16</span></div>
+          <input type="range" class="studio-range" id="animFramesRange" min="8" max="32" step="4" value="16">
+        </div>
+      </div>
+      <div class="sec-subhead">EFFECT PRESETS</div>
+      <div class="chip-scroll" id="animCatChips">
+        <button type="button" class="chip-btn active" data-acat="all">All (42)</button>
+        <button type="button" class="chip-btn" data-acat="motion">Motion</button>
+        <button type="button" class="chip-btn" data-acat="glitch">Glitch &amp; Cyber</button>
+        <button type="button" class="chip-btn" data-acat="crypto">Crypto &amp; Particles</button>
+      </div>
+      <div class="dlg-grid-cards" id="animStudioGrid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr));"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="cmd-btn" id="animClearAllBtn">Clear Animations</button>
+      <button type="button" class="cmd-btn primary" id="animExportGifBtn">Export Animated GIF 🚀</button>
+    </div>
+  </dialog>
+
+  <!-- 9. Emoji Picker Dialog -->
+  <dialog id="emojiDialog" class="studio-dialog narrow" closedby="any" aria-labelledby="emojiDlgTitle">
+    <div class="dlg-head">
+      <h2 id="emojiDlgTitle" class="dlg-title">😀 EMOJI PICKER</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="emojiDialog">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body">
+      <input type="search" class="studio-input" id="emojiSearchInput" placeholder="Search emojis (e.g. cat, rocket, diamond)..." autofocus>
+      <div id="emojiGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;"></div>
+    </div>
+  </dialog>
+
+  <!-- 10. Keyboard Shortcuts Dialog -->
+  <dialog id="shortcutsDialog" class="studio-dialog narrow" closedby="any" aria-labelledby="shortcutsDlgTitle">
+    <div class="dlg-head">
+      <h2 id="shortcutsDlgTitle" class="dlg-title">⌨️ KEYBOARD SHORTCUTS</h2>
+      <button type="button" class="px-btn-sm" data-close-dialog="shortcutsDialog">CLOSE [X]</button>
+    </div>
+    <div class="dlg-body" style="font-family:var(--font-mono);font-size:12px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div><strong>V</strong> — Select / Move</div>
+        <div><strong>T</strong> — Text Tool</div>
+        <div><strong>C</strong> — Speech Bubble</div>
+        <div><strong>B / H</strong> — Brush / Highlighter</div>
+        <div><strong>E</strong> — Layer Eraser</div>
+        <div><strong>A / L / U / O</strong> — Arrow / Line / Rect / Circle</div>
+        <div><strong>Z / K</strong> — Laser Eyes / Starburst</div>
+        <div><strong>P / X</strong> — Blur / Censor</div>
+        <div><strong>G / I</strong> — Bucket Fill / Eyedropper</div>
+        <div><strong>W</strong> — AI Caption Wizard</div>
+        <div><strong>Ctrl/Cmd + Z</strong> — Undo</div>
+        <div><strong>Ctrl/Cmd + Y / Shift+Z</strong> — Redo</div>
+        <div><strong>Ctrl/Cmd + D</strong> — Duplicate Layer</div>
+        <div><strong>Ctrl/Cmd + C</strong> — Copy Meme Image</div>
+        <div><strong>Delete / Backspace</strong> — Delete Layer</div>
+        <div><strong>Arrow Keys</strong> — Nudge Layer (Shift = 10px)</div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- GIF Encoding Progress Toast -->
+  <div class="gif-progress-toast" id="gifProgressToast" role="status" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="px" style="font-size:11px;" id="gifProgressLabel">ENCODING GIF…</span>
+      <span style="font-family:var(--font-mono);font-size:11px;" id="gifProgressPct">0%</span>
+    </div>
+    <div class="gif-bar-track"><div class="gif-bar-fill" id="gifProgressFill"></div></div>
+  </div>
+
+  <!-- Studio Toast -->
+  <div class="studio-toast" id="studioToast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="memes/memes.js?v=3"></script>
+  <script src="memes/videos.js?v=2"></script>
+  <script src="templates/templates.js?v=4"></script>
+  <script src="stickers/stickers.js"></script>
+  <script src="emojis.js"></script>
+  <script src="vendor/omggif.js"></script>
+  <script src="vendor/gif.js"></script>
+  <script src="vendor/fix-webm-duration.js"></script>
+  <script src="js/moow.js?v=15"></script>
+  <script src="js/moow-mascot.js?v=3"></script>
+  <script src="js/meme-maker.js?v=10"></script>
+</body>
+</html>
