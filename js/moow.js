@@ -2404,7 +2404,7 @@
         'Zero forks. Instant finality. Immutable qwoop.fun contracts.\n$MOOW is built different on Algorand. 🅰️🐱 https://moow.fun'
       ],
       fun: [
-        '100% Fair Launch on qwoop.fun.\nThe ~28-second Qwoop Window gives everyone the exact same entry price — zero sniper edge. 🐱🚀\n\nJoin now: https://qwoop.fun',
+        '100% Fair Launch on qwoop.fun.\nThe ~28-second Qwoop Window gives everyone the exact same entry price — zero sniper edge. 🐱🚀\n\nJoin now: https://qwoop.fun/t/3818030206',
         'qwoop.fun bonding curve check: once filled, $MOOW liquidity locks permanently on Tinyman v2 forever. ∞\n\nBrowse the vault: https://moow.fun/memes.html',
         'If you understand qwoop.fun mechanics on Algorand, you already know what happens to the #1 cat ticker $MOOW. 🐱⚡\n\n$MOOW · https://moow.fun',
         'Moow colony forming on qwoop.fun right now.\n990+ artworks & WebM clips ready, Pro Studio live, Runner arcade humming.\n\nWhere are the Algorand cats? 🐱👇 https://moow.fun',
@@ -2701,13 +2701,13 @@
     // Token Feed + Trade Simulation Data
     const MOOW_TOKEN = {
       symbol: '$MOOW',
-      asa: 'qwoop.fun ASA',
+      asa: '3818030206',
       usd: '$0.000148',
       mcap: '$148.0K',
       algoPrice: 0.0932,
       unitRate: 2580,
-      scanHref: 'https://allo.info',
-      buyHref: 'https://qwoop.fun',
+      scanHref: 'https://allo.info/asset/3818030206',
+      buyHref: 'https://qwoop.fun/t/3818030206',
     };
 
     const SIMS = {
@@ -2942,7 +2942,7 @@
         termUrl: 'https://explorer.perawallet.app/asset/3802719869/'
       },
       moow: {
-        asa: 'qwoop.fun ASA',
+        asa: '3818030206',
         dot: '🟩',
         name: 'Moow',
         sym: '$MOOW',
@@ -2973,8 +2973,8 @@
         webUrl: 'https://moow.fun',
         xUrl: 'https://x.com/moowfun',
         tgUrl: 'https://t.me/moowfun',
-        peraUrl: 'https://explorer.perawallet.app/',
-        termUrl: 'https://allo.info'
+        peraUrl: 'https://explorer.perawallet.app/asset/3818030206/',
+        termUrl: 'https://allo.info/asset/3818030206'
       },
       '3294810221': {
         asa: '3294810221',

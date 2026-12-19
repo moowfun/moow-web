@@ -2311,11 +2311,11 @@
     }
 
     const isLight = mode === 'corner-light';
-    const padX = Math.round(fontSize * 0.6);
-    const iconSize = Math.max(10, Math.round(fontSize * 1.15));
-    const gap = Math.round(fontSize * 0.42);
+    const padX = Math.round(fontSize * 0.45);
+    const iconSize = Math.max(14, Math.round(fontSize * 1.55));
+    const gap = Math.round(fontSize * 0.18);
     const tw = ctx.measureText(text).width;
-    const boxH = Math.round(fontSize * 1.85);
+    const boxH = Math.round(fontSize * 1.9);
     const boxW = Math.round(padX + iconSize + gap + tw + padX);
     const bx = (corner === 'br' || corner === 'tr') ? (W - boxW - margin) : margin;
     const by = (corner === 'br' || corner === 'bl') ? (H - boxH - margin) : margin;
@@ -2350,7 +2350,7 @@
       ctx.restore();
     }
     if (wmLogoReady && wmLogoImg.naturalWidth > 0) {
-      const padIn = isLight ? Math.max(1, iconSize * 0.1) : 0;
+      const padIn = isLight ? Math.max(1, iconSize * 0.06) : 0;
       ctx.drawImage(wmLogoImg, sqX + padIn, sqY + padIn, iconSize - padIn * 2, iconSize - padIn * 2);
     } else {
       ctx.fillStyle = isLight ? '#ffffff' : '#ffffff';
